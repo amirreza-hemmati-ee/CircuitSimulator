@@ -1,5 +1,6 @@
 # Transient MNA Circuit Simulator
 
+[📄 Download Technical Documentation (PDF)](./mna_simulator_documentation.pdf)
 A high-performance, command-line transient circuit simulator written in C++17. This engine utilizes **Modified Nodal Analysis (MNA)** coupled with the **Backward Euler (Implicit)** numerical integration method to solve dynamic, stiff RLC circuits and networks containing dependent sources with maximum numerical stability.
 
 ## Features
