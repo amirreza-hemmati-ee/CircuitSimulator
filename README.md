@@ -29,3 +29,4 @@ A compiler supporting **C++17** or higher (e.g., `g++` 9+, `clang`, or MSVC).
 ### Compilation
 Compile all source files using your terminal:
 ```bash
+g++ -std=c++17 -O3 -Wall -o mna_sim main.cpp Component.cpp Circuit.cpp Solver.cpp
