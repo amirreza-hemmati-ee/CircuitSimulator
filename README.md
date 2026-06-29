@@ -30,3 +30,7 @@ A compiler supporting **C++17** or higher (e.g., `g++` 9+, `clang`, or MSVC).
 Compile all source files using your terminal:
 ```bash
 g++ -std=c++17 -O3 -Wall -o mna_sim main.cpp Component.cpp Circuit.cpp Solver.cpp
+
+Running the SimulatorLaunch the compiled binary:Bash./mna_sim
+Syntax GuideInside the interactive prompt, you can define your circuit netlist using standard SPICE-like commands:ElementSyntaxExampleDescriptionResistorR <name> <n+> <n-> <value>R1 1 2 100$100\ \Omega$ resistor between nodes 1 and 2CapacitorC <name> <n+> <n-> <value>C1 2 0 1e-6$1\ \mu\text{F}$ capacitor between node 2 and groundInductorL <name> <n+> <n-> <value>L1 2 3 10m$10\ \text{mH}$ inductor between nodes 2 and 3Voltage SourceV <name> <n+> <n-> <value>V1 1 0 5.0$5\text{V}$ independent sourceCurrent SourceI <name> <n+> <n-> <value>I1 0 3 2.0$2\text{A}$ independent sourceVCVS (E)E <name> <n+> <n-> <nc+> <nc-> <gain>E1 4 0 2 0 5.0Amplifies $V(2,0)$ by 5x at node 4VCCS (G)G <name> <n+> <n-> <nc+> <nc-> <gm>G1 3 0 1 0 0.1Injects current proportional to $V(1,0)$Simulation CommandTo trigger the transient simulation, use the tran command followed by the stop time and time step:Plaintexttran <tstop> <dt>
+Example: tran 2.0 0.5 Simulates the network from $t = 0$ to $t = 2.0\text{s}$ with a $0.5\text{s}$ step.
